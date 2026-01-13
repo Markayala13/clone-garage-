@@ -1,0 +1,15 @@
+# Deny access to everything except chat.php
+<Files *>
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+<Files chat.php>
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Limit methods to POST and OPTIONS
+<LimitExcept POST OPTIONS>
+    Deny from all
+</LimitExcept>
